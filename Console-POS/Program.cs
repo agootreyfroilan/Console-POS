@@ -48,6 +48,7 @@ namespace Console_POS
                 {
                     case 1:
                         AddItemToCart();
+                        // Add Item
                         break;
                     case 2:
                         RemoveItemFromCart();
@@ -56,9 +57,11 @@ namespace Console_POS
 
                     case 3:
                         ViewCart();
+                        // View Cart
                         break;
 
                     case 4:
+                        Checkout();
                         // Checkout
                         break;
                     case 5:
@@ -197,6 +200,58 @@ namespace Console_POS
             cartItems[choice - 1] = null;
             cartQuantities[choice - 1] = 0;
             Console.WriteLine("Item removed from the cart.");
+        }
+
+
+        //=============Add Checkout()======================
+        static void Checkout()
+        {
+            Console.Clear();
+            Console.WriteLine("-------------------------------");
+            Console.WriteLine("          CHECKOUT");
+            Console.WriteLine("-------------------------------");
+            decimal total = 0;
+
+            for (int i = 0; i < cartItems.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(cartItems[i]))
+                {
+                    decimal itemTotal = prices[i] * cartQuantities[i];
+                    total += itemTotal;
+                    Console.WriteLine($" {cartItems[i],-15} x{cartQuantities[i],-5} - P{itemTotal}");
+                }
+            }
+
+            if (total == 0)
+            {
+                Console.WriteLine("\nYour cart is empty. Please add items before checking out.");
+                Console.WriteLine("\n-------------------------------");
+                Console.ReadKey();
+                return;
+            }
+
+            Console.WriteLine("-------------------------------");
+            Console.WriteLine($" Total: P{total}");
+            Console.WriteLine("Enter payment amount: ");
+
+            decimal payment;
+            while (!decimal.TryParse(Console.ReadLine(), out payment) || payment < total)
+            {
+                Console.WriteLine("Invalid payment amount. Please try again.");
+            }
+
+            decimal change = payment - total;
+            Console.WriteLine($" Change: P{change}");
+
+            Console.WriteLine("-------------------------------");
+            Console.WriteLine("  Thank you for your purchase!");
+            Console.WriteLine("-------------------------------");
+
+            Console.ReadKey();
+            // Clear the cart after checkout
+            Array.Clear(cartItems, 0, cartItems.Length);
+            Array.Clear(cartQuantities, 0, cartQuantities.Length);
+
         }
 
     }
