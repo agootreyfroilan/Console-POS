@@ -12,12 +12,12 @@ namespace Console_POS
         static string[] items =
          {
             "Mashed Potato",
-            "Bading Agoot",
+            "Agoot",
             "Burger",
             "Eggplant",
             "Chicken",
             "Soda",
-            "Thug Hunter",
+            "Kupal",
             "Fries"
         };
 
