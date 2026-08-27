@@ -34,6 +34,10 @@ namespace Console_POS
             80
         };
 
+        // Cart hold selected items
+        static string[] cartItems = new string[100];
+        static decimal[] cartQuantities = new decimal[10];
+
         static void Main(string[] args)
         {
             while (true)
@@ -44,6 +48,7 @@ namespace Console_POS
                 {
                     case 1:
                         DisplayItems();
+                        AddItemToCart();
                         Console.ReadKey();
                         break;
                     case 2:
@@ -51,7 +56,7 @@ namespace Console_POS
                         break;
 
                     case 3:
-                        // View Cart
+                        ViewCart();
                         break;
 
                     case 4:
@@ -103,6 +108,66 @@ namespace Console_POS
             {
                 Console.WriteLine($" [{i + 1}] {items[i],-15} P{prices[i]}");
             }
+        }
+
+
+        static void AddItemToCart()
+        {
+            DisplayItems();
+            Console.WriteLine("Choose Item:");
+            int choice;
+
+            if (!int.TryParse(Console.ReadLine(), out choice) || choice < 1 || choice > items.Length)
+            {
+                Console.WriteLine("Invalid choice. Please try again.");
+                return;
+            }
+
+            Console.WriteLine("Quantity:");
+            int quantity;
+
+            if (!int.TryParse(Console.ReadLine(), out quantity) || quantity <= 0)
+            {
+                Console.WriteLine("Invalid quantity. Please try again.");
+                return;
+            }
+
+            for (int i = 0; i < items.Length; i++)
+            {
+                if (i == choice - 1)
+                {
+                    cartItems[i] = items[i];
+                    cartQuantities[i] = quantity;
+                    break;
+                }
+            }
+
+            // Logic to add the selected item to the cart
+            Console.WriteLine($"Added {items[choice - 1]} to the cart.");
+        }
+
+        static void ViewCart()
+        {
+            Console.Clear();
+            Console.WriteLine("-------------------------------");
+            Console.WriteLine("            CART");
+            Console.WriteLine("-------------------------------");
+
+            decimal total = 0;
+
+            for (int i = 0; i < cartItems.Length; i++)
+            {
+                if (!string.IsNullOrEmpty(cartItems[i]))
+                {
+                    decimal itemTotal = prices[i] * cartQuantities[i];
+                    total += itemTotal;
+                    Console.WriteLine($" {cartItems[i],-15} x{cartQuantities[i],-5} - P{itemTotal}");
+                }
+            }
+            Console.WriteLine("-------------------------------");
+            Console.WriteLine($" Total: P{total}");
+            Console.ReadKey();
+
         }
     }
 }
